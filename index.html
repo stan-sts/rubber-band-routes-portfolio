@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sandy Tan's individual CIS 5120 case study for Rubber Band Routes, a route planning app for iPhone and Apple Watch.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Rubber Band Routes · Sandy Tan</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a class="brand" href="#main"><span class="loop" aria-hidden="true"></span>Sandy Tan</a>
+    <nav aria-label="Case study">
+      <a href="#research">Research</a>
+      <a href="#contribution">My work</a>
+      <a href="#walkthrough">Screens</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="intro">
+        <p class="eyebrow">CIS 5120 A5 · Individual case study</p>
+        <h1 id="title">Rubber Band<br>Routes</h1>
+        <p class="lede">Plan a loop on your iPhone. Follow it on your Apple Watch.</p>
+        <p class="muted">I joined at the idea stage, interviewed former runners, and helped choose the wireframes. During development, I worked on route editing, Watch guidance, and the finish flow.</p>
+        <div class="actions">
+          <a class="button primary" href="#contribution">See my contribution</a>
+          <a class="button secondary" href="assets/Sandy-Tan-CIS5120-A5-Case-Study.pdf" download>Download PDF</a>
+        </div>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>User research, co-design &amp; implementation</dd></div>
+          <div><dt>Platforms</dt><dd>iPhone &amp; Apple Watch</dd></div>
+        </dl>
+      </div>
+      <figure class="hero-shot">
+        <div class="device-stage">
+          <a class="zoom phone hero-phone" href="assets/02-campus-map.png" data-title="Generated campus loop">
+            <img src="assets/02-campus-map.png" width="1206" height="2622" alt="Rubber Band Routes iPhone app displaying a green 1.5-mile loop near Penn">
+          </a>
+          <a class="zoom watch hero-watch" href="assets/watch-styles.png" data-title="Watch style guide">
+            <img src="assets/watch-styles.png" width="416" height="496" alt="Apple Watch style guide showing a green Slack route state">
+          </a>
+        </div>
+        <figcaption>Simulator captures · Penn location simulated · Watch style guide uses example data</figcaption>
+      </figure>
+    </section>
+
+    <section id="research" class="section wrap split" aria-labelledby="research-title">
+      <div>
+        <p class="eyebrow">User research</p>
+        <h2 id="research-title">From idea to wireframes</h2>
+      </div>
+      <div class="copy">
+        <p>I joined when the team had the idea for Rubber Band Routes. I interviewed many former runners and brought my own perspective as a runner. People I spoke with responded positively to the concept. We decided on the wireframes together, then started building the app.</p>
+        <p>Once the app was running, I tried it myself and reviewed it against our project milestones. I focused my implementation on a route overview for the Watch, clearer stop editing, and a way to finish the session and review the route.</p>
+      </div>
+    </section>
+
+    <section id="contribution" class="section work" aria-labelledby="work-title">
+      <div class="wrap">
+        <p class="eyebrow">My contribution</p>
+        <h2 id="work-title">From route setup to the finish</h2>
+        <p class="section-lede">I built on the team’s existing loop planner, GPS tracking, rerouting, and Watch turn cues. My changes shipped together in PR #1.</p>
+        <div class="work-grid">
+          <article><h3>Plan and edit on iPhone</h3><p>I added a searchable place list, visible stop removal, and map instructions. When the generated loop falls outside the goal tolerance, the app explains the mismatch.</p></article>
+          <article><h3>See the route on Apple Watch</h3><p>I extended the existing sync to send a simplified route, selected stops, and the last phone position. The Watch labels stale progress and refreshes the overview when a new route arrives.</p></article>
+          <article><h3>Choose and preview haptics</h3><p>I added persistent options for cues on approach and at the turn, cues at the turn only, and off. The preview buttons let users try the left and right patterns before setting out.</p></article>
+          <article><h3>Recover and finish</h3><p>I added GPS recovery actions and a Finish confirmation. The summary shows distance, active time, average pace, the difference from the goal, and the recorded route when available.</p></article>
+          <article><h3>Share a design language</h3><p>I built Hello Styles for both devices, with shared Inter typography, labeled Slack, Taut, and Stretching states, and an example Pause/Resume control.</p>
+            <ul class="states" aria-label="Route states"><li>Slack</li><li>Taut</li><li>Stretching</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="walkthrough" class="section wrap" aria-labelledby="screens-title">
+      <p class="eyebrow">App walkthrough</p>
+      <h2 id="screens-title">A loop around Penn</h2>
+      <p class="section-lede">Start with a time or distance goal, review the loop, and open the Places list to add a stop. The iPhone simulator starts near Van Pelt Library.</p>
+      <div class="screen-grid">
+        <figure>
+          <a class="zoom phone" href="assets/01-goal-setup.png" data-title="Goal and pace setup">
+            <img src="assets/01-goal-setup.png" width="1206" height="2622" loading="lazy" alt="Time goal of 15 minutes and a pace of 9 minutes 30 seconds per mile">
+          </a>
+          <figcaption><strong>Set the goal</strong> The team’s planner uses time or distance and lets runners adjust their pace.</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom phone" href="assets/02-campus-map.png" data-title="Generated campus loop">
+            <img src="assets/02-campus-map.png" width="1206" height="2622" loading="lazy" alt="Green loop around Penn with named landmarks and a Start run button">
+          </a>
+          <figcaption><strong>Review the loop</strong> MapKit generated this 1.5-mile campus route. I added the Places button and Watch connection status above the map.</figcaption>
+        </figure>
+        <figure>
+          <a class="zoom phone" href="assets/03-place-browser.png" data-title="Searchable place browser">
+            <img src="assets/03-place-browser.png" width="1206" height="2622" loading="lazy" alt="Places sheet with a search field, map area picker, and selectable stops">
+          </a>
+          <figcaption><strong>Add a stop</strong> I built the searchable list and the switch between University City and Center City.</figcaption>
+        </figure>
+      </div>
+      <aside class="places-note" aria-labelledby="places-title">
+        <h3 id="places-title">Places I added</h3>
+        <p>I extended the team’s campus map with four selectable stops in and around Center City: Rittenhouse Square, City Hall, Love Park, and Schuylkill River Park.</p>
+      </aside>
+      <div class="style-feature">
+        <div>
+          <h3>Hello Styles across devices</h3>
+          <p>The first simulator captures revealed low-contrast button text and a hard-to-read Watch title. I corrected the button text color and switched the Watch to dark surfaces while keeping shared type and state colors.</p>
+          <p class="muted">Both style guide screens use example route data.</p>
+        </div>
+        <div class="style-shots">
+          <a class="zoom phone" href="assets/iphone-styles.png" data-title="iPhone style guide">
+            <img src="assets/iphone-styles.png" width="1206" height="2622" loading="lazy" alt="iPhone style guide with three route states and an example Pause control">
+          </a>
+          <a class="zoom watch" href="assets/watch-styles.png" data-title="Watch style guide">
+            <img src="assets/watch-styles.png" width="416" height="496" loading="lazy" alt="Watch style guide with white type on a dark surface">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="validation" class="section verification" aria-labelledby="validation-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">Validation &amp; reflection</p>
+          <h2 id="validation-title">What we verified</h2>
+          <ul class="results"><li><strong>7</strong> tests passed</li><li><strong>4</strong> app targets built</li></ul>
+        </div>
+        <div class="copy">
+          <p>The post-merge run passed the protocol tests and simulator builds for both projects and their Watch companions. A follow-up review caught a Watch refresh issue: the route link now appears when a route arrives after launch, and the open overview updates when the route changes.</p>
+          <p>The work showed me how much a feedback loop matters. An explicit Finish action, a visible way to remove a stop, and a label for stale Watch progress help users understand what the app is doing.</p>
+          <p>Next I’d rehearse with a paired iPhone and Watch, including reconnecting, feeling the turns with the wrist down, and finishing a session. Then I’d test whether runners can find stop editing and distinguish the cue patterns.</p>
+          <p class="muted note">GitHub evidence requires access to the private team repository.</p>
+          <ul class="evidence">
+            <li><a href="https://github.com/Yimeng-Zeng/CIS5120-A5/pull/1">Merged pull request</a></li>
+            <li><a href="https://github.com/Yimeng-Zeng/CIS5120-A5/actions/runs/47134424831">Post-merge CI results</a></li>
+            <li><a href="https://github.com/Yimeng-Zeng/CIS5120-A5/blob/8cdd5509e04e63ea7a6f66fa8fd4b32f2d3e3dd1/docs/VALIDATION.md">Device walkthrough checklist</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><p>Sandy Tan · CIS 5120 A5 · December 2026</p><p>Implementation and case study prepared with Codex assistance.</p></footer>
+  <dialog id="image-viewer" aria-labelledby="image-title">
+    <div class="viewer-bar"><h2 id="image-title"></h2><form method="dialog"><button class="button secondary" autofocus>Close</button></form></div>
+    <img id="enlarged" alt="">
+  </dialog>
+</body>
+</html>
